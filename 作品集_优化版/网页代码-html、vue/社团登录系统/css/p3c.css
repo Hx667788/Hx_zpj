@@ -1,0 +1,229 @@
+/* 全局样式重置：统一盒模型、清除默认边距、设置字体 */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: "Microsoft YaHei", sans-serif;
+		}
+		
+		/* ========== 任务1：基础样式配置（学生需理解并可扩展） ========== */
+		/* 页面整体样式：背景色、内边距、居中布局 */
+		body {
+			background-color: #f0f8ff; /* 配置背景颜色为 #f0f8ff; */
+			padding: 20px;/* 内边距20px*/
+			display: flex; /*display设置为 flex 弹性盒子 */
+			justify-content: center;/* 左右居中jcc */
+			align-items: center;/*  上下居中 aic */
+			max-height: 100vh;/* 最大高度 100vh  */
+		}
+		
+		/* 表单卡片样式：白色背景、圆角、阴影、顶部边框装饰 */
+		.form-card {
+			background-color: lightslategrey; /* 背景颜色 深色系 */
+			width: 100%;/* 宽度 100% */
+			max-width: 600px;/* 最大宽度限制 600px，适配大屏 */
+			padding: 35px; /*  内边距 35px */
+			border-radius: 50px;/* 边框圆角 */
+			box-shadow: 0 10px 0 10px rgba(52, 152, 219, 0.15); /* 柔和阴影 box-shadow  rgba(52, 152, 219, 0.15)*/
+			border-top: solid;/* 顶部蓝色边框 solid */
+		}
+		
+		/* 标题样式：居中、颜色、间距 */
+		.title {
+			text-align: center;/* 文字左右居中 */
+			color: aliceblue;/* 文字颜色 浅色系*/
+			margin-bottom: 20px;/* 下边距 20px */
+			font-size: 24px;/* 字体大小  24px */
+			text-shadow: 0 0 5px  #FFFFFF, 0 0 5px #2C3E50;/* 文字双重阴影  */
+			
+		}
+		
+		/* 副标题样式：居中、浅灰色、更小字体 */
+		.subtitle {
+			/* 文字左右居中 */
+			/* 文字颜色 #2c3e50*/
+			/* 下边距 20px */
+			/* 字体大小  24px */
+		}
+		
+		/* 表单组间距：每个表单项的底部间距 */
+		.form-group {
+			margin-bottom: 22px;
+		}
+		
+		/* 标签样式：块级显示、底部间距、字体样式 */
+		label {
+			display: block;
+			margin-bottom: 8px;
+			color: #34495e;
+			font-weight: 500;
+		}
+		
+		/* 输入框/下拉框/文本域通用样式：宽度、内边距、边框、圆角 */
+		input,
+		select,
+		textarea {
+			width: 100%;
+			padding: 12px 15px;
+			border: 2px solid #e1e8ed;
+			border-radius: 10px;
+			font-size: 15px;
+			transition: all 0.3s; /* 过渡动画 */
+			outline: none; /* 清除默认聚焦轮廓 */
+		}
+		
+		/* 聚焦状态样式：边框变色、柔和发光效果 */
+		input:focus,
+		select:focus,
+		textarea:focus {
+			border-color: #3498db;
+			box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+		}
+		
+		/* 文本域样式：仅允许垂直调整大小、最小高度 */
+		textarea {
+			resize: vertical;
+			min-height: 100px;
+		}
+		
+		/* 单选框组样式：弹性布局、间距 */
+		.radio-group {
+			display: flex;
+			gap: 20px;
+			margin-top: 5px;
+		}
+		
+		/* 单个单选框项样式：弹性布局、对齐 */
+		.radio-item {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+		}
+		
+		/* 提交按钮样式：宽度、内边距、背景色、圆角、hover效果 */
+		.btn-submit {
+			width: 100%;
+			padding: 14px;
+			background-color: #3498db;
+			color: white;
+			border: none;
+			border-radius: 10px;
+			font-size: 16px;
+			font-weight: bold;
+			cursor: pointer;
+			transition: 0.3s;
+			margin-top: 10px;
+		}
+		
+		/* 提交按钮hover状态：背景加深、轻微上移 */
+		.btn-submit:hover {
+			background-color: #2980b9;
+			transform: translateY(-2px);
+		}
+		
+		/* 错误提示样式：红色、小字体、默认隐藏 */
+		.tip {
+			color: #e74c3c;
+			font-size: 12px;
+			margin-top: 5px;
+			display: none;
+		}
+		
+		/* 成功弹窗遮罩：固定定位、全屏、半透明背景、居中布局、默认隐藏 */
+		.success-modal {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.6);
+			display: none;
+			justify-content: center;
+			align-items: center;
+		}
+		
+		/* 成功弹窗内容盒：白色背景、内边距、圆角、动画、宽度限制 */
+		.success-box {
+			background: white;
+			padding: 30px;
+			border-radius: 15px;
+			text-align: left;
+			animation: pop 0.5s ease; /* 弹窗弹出动画 */
+			max-width: 450px;
+			width: 90%; /* 适配小屏 */
+		}
+		
+		/* 弹窗弹出动画：从缩放0.8到1，透明度从0到1 */
+		@keyframes pop {
+			0% {
+				transform: scale(0.8);
+				opacity: 0;
+			}
+		
+			100% {
+				transform: scale(1);
+				opacity: 1;
+			}
+		}
+		
+		/* 成功图标样式：大号字体、绿色、居中、间距 */
+		.success-icon {
+			font-size: 40px;
+			color: #2ecc71;
+			text-align: center;
+			margin-bottom: 15px;
+		}
+		
+		/* 成功弹窗标题：居中、间距、颜色 */
+		.success-box h3 {
+			text-align: center;
+			margin-bottom: 20px;
+			color: #2c3e50;
+		}
+		
+		/* 信息项样式：间距、字体、行高 */
+		.info-item {
+			margin: 8px 0;
+			font-size: 15px;
+			line-height: 1.6;
+		}
+		
+		/* 信息标签样式：加粗、蓝色、固定宽度（对齐） */
+		.info-label {
+			font-weight: bold;
+			color: #3498db;
+			display: inline-block;
+			width: 75px;
+		}
+		
+		/* 关闭按钮样式：宽度、内边距、背景色、hover效果 */
+        .btn-close {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        /* 关闭按钮hover状态：背景加深 */
+        .btn-close:hover {
+            background-color: #c0392b;
+        }
+		 
+		/* 头像预览样式：圆形、固定尺寸、边框、居中 */
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover; /* 保持图片比例 */
+            border: 3px solid #3498db;
+            margin: 10px auto;
+            display: block;
+        }

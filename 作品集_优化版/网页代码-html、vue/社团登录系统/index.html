@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园兴趣社团报名表</title>
+	<link rel="stylesheet" type="text/css" href="css/p3c.css"/>
+</head>
+<body>
+    <!-- 表单卡片容器 -->
+    <div class="form-card">
+        <h2 class="title">🎨 校园兴趣社团招新报名表</h2>
+        <p class="subtitle">找到你的热爱，加入我们的大家庭～</p>
+        <!-- ========== 任务2：表单结构完善（学生可扩展表单项） ========== -->
+        <form id="clubForm">
+            <!-- （待完成部分）姓名输入项：必填 -->
+			<div class="form-group">
+			    <label>姓名</label>
+			    <input type="text" id="name" placeholder="请输入您的姓名">
+				<div class="tip" id="nameTip">
+					姓名必填
+				</div>
+			</div>
+           
+            <!-- （待完成部分）学号输入项：必填，8位数字：必填  -->
+			<div class="form-group">
+			    <label>学号</label>
+			    <input type="text" id="studentId" placeholder="请输入您的学号">
+				<div class="tip" id="idTip">
+					学号必填
+				</div>
+			</div>
+            
+            <!-- （待完成部分）  意向社团下拉框：必填 -->
+			<div class="form-group">
+			    <label>意向社团</label>
+				<select id="club" name="country">
+				  	<option value ="音乐">音乐社团</option>
+					<option value ="篮球">篮球社团</option>
+					<option value ="舞蹈">舞蹈社团</option>
+					<option value ="摄影">摄影社团</option>
+					<option value ="乒乓">乒乓球社团</option>
+				</select>
+			    <input type="file" id="avatar" accept="image/*">
+			</div>
+            
+			
+			<!-- 性别单选框：必填，默认选中男 -->
+			<div class="form-group">
+			    <label>性别 *</label>
+			    <div class="radio-group">
+			        <div class="radio-item">
+			            <input type="radio" name="gender" value="男" checked>
+			            <span>男</span>
+			        </div>
+			        <div class="radio-item">
+			            <input type="radio" name="gender" value="女">
+			            <span>女</span>
+			        </div>
+			    </div>
+			</div>
+
+            <!-- 自我介绍：选填 -->
+            <div class="form-group">
+                <label>自我介绍</label>
+                <textarea id="intro" placeholder="简单介绍一下自己，说说为什么想加入这个社团~"></textarea>
+            </div>
+
+            <!-- 头像上传：选填，仅允许图片格式 -->
+            <div class="form-group">
+                <label>上传个人头像</label>
+                <input type="file" id="avatar" accept="image/*">
+            </div>
+
+            <!-- 提交按钮 -->
+            <button type="submit" class="btn-submit">✅ 提交报名</button>
+        </form>
+    </div>
+
+    <!-- 提交成功弹窗：显示所有提交的信息 -->
+    <div class="success-modal" id="successModal">
+        <div class="success-box">
+            <div class="success-icon">🎉 报名成功！</div>
+            <h3>你的报名信息已提交</h3>
+            <div id="infoDisplay"></div>
+			<button class="btn-close" id="closeModal">关闭弹窗</button>
+        </div>
+    </div>
+
+</body>
+<script src="js/p4j.js" type="text/javascript"></script>
+</html>
